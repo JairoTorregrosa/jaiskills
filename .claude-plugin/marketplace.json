@@ -9,19 +9,15 @@
     {
       "name": "jaiskills",
       "source": ".",
-      "description": "6 personal skills: motion-design (videos people are proud to share), second-opinion (GPT-6 Astra as advisor, adversarial reviewer or judge, read-only), agent-sdk-wizard, managed-agents-wizard, metaprompt, askcodex",
-      "version": "3.0.0",
+      "description": "4 personal skills: motion-design (videos people are proud to share), agent-sdk-wizard, managed-agents-wizard, askcodex",
+      "version": "4.0.0",
       "category": "development",
       "tags": [
         "skills",
         "catalog",
         "motion-design",
         "video",
-        "multi-agent",
-        "orchestration",
-        "verification",
         "agent-sdk",
-        "prompt-engineering",
         "managed-agents"
       ]
     }

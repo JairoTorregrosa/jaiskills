@@ -52,7 +52,7 @@ the person (`references/trazas.md`).
 
 After 3 runs on the same symptom with no progress, stop. Show the person the inspeccionar output,
 what you changed each time, and the next hypothesis. Offer an outside read: call the Skill tool
-with `second-opinion` on the prompt and the event trace.
+with `askcodex`, with the prompt and the event trace pasted into the brief.
 
 ## Sources
 

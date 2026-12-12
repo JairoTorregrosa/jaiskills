@@ -1,3 +1,0 @@
-interface:
-  display_name: "Second opinion"
-  short_description: "GPT as advisor, adversarial reviewer or judge (read-only)"
