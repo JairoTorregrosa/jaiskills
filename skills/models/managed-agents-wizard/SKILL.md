@@ -193,7 +193,7 @@ rubric, only if the person chose an outcome), as one contract: interview for the
 with the always-include lines (untrusted data, verification before done, when to stop, scope),
 run the critique checklist on all three files, then show them in full (the prompt in a code
 block, with two to four Spanish lines on what each section makes the agent do). Offer an independent
-critique: "¿Quieres que otro modelo lo critique?" → call the Skill tool with `second-opinion`.
+critique: "¿Quieres que otro modelo lo critique?" → call the Skill tool with `askcodex`, with the three files pasted into the brief (askcodex reads only the text you give it).
 
 ### 6. The Environment
 

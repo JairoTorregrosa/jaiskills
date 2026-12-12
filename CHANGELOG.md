@@ -1,5 +1,18 @@
 # Changelog
 
+## 4.0.0 (2026-12-12): second-opinion and metaprompt removed
+
+- **BREAKING: `second-opinion` and `metaprompt` are gone.** Removed
+  `skills/orchestration/second-opinion/` (with `scripts/ask_codex.sh`) and `skills/models/metaprompt/`.
+  The plugin now ships 4 skills; the `orchestration` bucket is dropped from `scripts/check.py`. The
+  last version with these skills is tagged `v3.0.0`.
+- **askcodex:** the mirror's description carries upstream's not-for clause unchanged;
+  `scripts/sync-askcodex.py` re-adds only the "Canonical copy" note.
+- **managed-agents-wizard:** the optional outside critique of a system prompt or a stuck session goes
+  to `askcodex`, with the files pasted into the brief.
+- **README, AGENTS.md, manifests:** catalog, install examples, requirements, layout, writing
+  examples and descriptions no longer mention the removed skills.
+
 ## 3.0.0 (2026-11-22): five unused skills removed
 
 - **BREAKING: `file-todos`, `compound-knowledge`, `goal-loop`, `remote-agents` and
@@ -231,7 +244,7 @@
 
 - `second-opinion` gains two modes. **review** runs Codex's built-in reviewer (`codex exec review`
   on `uncommitted`, `base:<ref>` or `commit:<sha>`). **adversarial** tries to break confidence in a
-  change with [references/adversarial-prompt.md](skills/orchestration/second-opinion/references/adversarial-prompt.md)
+  change with [references/adversarial-prompt.md](https://github.com/JairoTorregrosa/jaiskills/blob/v3.0.0/skills/orchestration/second-opinion/references/adversarial-prompt.md)
   and a forced JSON schema (verdict ship/needs-attention/no-ship, findings with scenario, evidence,
   file:line range, confidence); one run or 2-3 parallel lenses (correctness and data, security and
   boundaries, failure and concurrency, design assumptions); Claude verifies every finding

@@ -7,7 +7,8 @@ description: >-
   "pregúntale a GPT", "genera una imagen", "edita esta foto", "transcribe este audio",
   "qué modelos tengo", or "cuánta cuota queda", and for bounded one-shot tasks (draft, summarize,
   classify or extract into schema-checked JSON, generate an asset) worth a second model's
-  answer. Not for critiquing repo work, plans or diffs: use second-opinion, which reads the repo.
+  answer. Not for reviewing a repository, plan or diff in place: askcodex sends only the text you
+  give it and cannot read files.
 ---
 
 # askcodex
@@ -18,7 +19,7 @@ request into a complete brief, run one focused call, check the result against th
 the user the useful output with its saved path.
 
 Canonical copy: `skill/` in https://github.com/JairoTorregrosa/askcodex (this is a mirror; change
-it there, then re-sync). Local delta: the description's not-for clause points to second-opinion.
+it there, then re-sync). Local delta: this note.
 
 ## Context you must respect
 

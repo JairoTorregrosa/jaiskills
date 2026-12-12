@@ -135,8 +135,8 @@ criterion for the failure you saw. `max_iterations`: 2-3 for tests.
 - [ ] The rubric matches the Goal section and passes the two-expert test.
 - [ ] A procedure longer than about 10 lines, or a rule table, became a skill (`skills.md`).
 
-Then offer an independent read: call the Skill tool with `second-opinion` (advise mode) on the
-three files if the person wants one.
+Then offer an independent read: call the Skill tool with `askcodex`, with the
+three files pasted into the brief, if the person wants one.
 
 ## Unverified
 

@@ -15,7 +15,7 @@ reads a `SKILL.md`. Take the whole set or a single skill, then make it yours.
 /plugin install jaiskills@jaiskills
 ```
 
-Each skill is also a slash command: `/jaiskills:motion-design`, `/jaiskills:second-opinion`, and so on.
+Each skill is also a slash command: `/jaiskills:motion-design`, `/jaiskills:askcodex`, and so on.
 
 **The whole set, as a Codex plugin.** Same skills, same versions.
 
@@ -47,19 +47,6 @@ it under my own name.
 cumbia music video, a 60-second paper explainer, 15-second openers for my series, model-race clips
 for LinkedIn, a Blender trailer for a metro line and a security explainer that took four rounds.
 
-### Getting agents to actually finish
-
-**[second-opinion](skills/orchestration/second-opinion/SKILL.md)**: puts GPT (GPT-6 Astra by
-default, through the Codex CLI, always read-only) next to Claude as an advisor, an adversarial
-reviewer or a judge. Advise gives its view beside Claude's, disagreements first; review runs
-Codex's built-in reviewer; adversarial tries to break a change, optionally with two or three lenses
-in parallel, and Claude checks every finding against the code before showing it; judge scores a
-reviewer's verdict when you ask it to. GPT never writes the code. When fixes go back for
-another look, a fix-and-recheck loop caps the rounds and keeps a ledger (adapted from tstack's
-`sol-loop`, t3dotgg/tstack).
-<br>*I use it for* the minute before I commit to a plan, and an adversarial pass before I ship. A model
-reviewing its own family's work shares its blind spots.
-
 ### Building on models
 
 **[agent-sdk-wizard](skills/models/agent-sdk-wizard/SKILL.md)**: first it checks your machine
@@ -84,11 +71,6 @@ it stopped. Spanish by default.
 the agents I run myself: a weekly vulnerability patcher for my repos and ten always-on agents
 (briefs, PR review, CI triage, release notes, a papers radar, site checks, reports, support).
 
-**[metaprompt](skills/models/metaprompt/SKILL.md)**: takes a goal, a target model and a target
-harness, and writes the complete prompt for that combination, from researched guides per model
-(Claude, GPT-5.x) and per harness (Claude Code, Codex, pi, Amp and more).
-<br>*I use it for* system prompts and subagent briefs in pi, Codex and Claude Code.
-
 **[askcodex](skills/models/askcodex/SKILL.md)**: OpenAI's models from the terminal on a ChatGPT
 subscription, no API key: text (or schema-checked JSON to parse), image generation and editing
 (transparent or opaque background on request), transcription, quota. Drives my
@@ -109,9 +91,7 @@ terminal.
 - agent-sdk-wizard's test run needs one credential: the `ant` CLI logged in (default), an API key, or a `claude setup-token` token (and Node for a TypeScript agent).
 - managed-agents-wizard needs the `ant` CLI 1.40 or later, logged in (`ant auth login`), and
   `ANTHROPIC_API_KEY` (or the `ant` login) for its test sessions, which cost real money (capped).
-- Optional: the [Codex CLI](https://github.com/openai/codex), logged in, for second-opinion
-  (without it, it falls back to a Claude subagent); the
-  [askcodex](https://github.com/JairoTorregrosa/askcodex) CLI for askcodex.
+- Optional: the [askcodex](https://github.com/JairoTorregrosa/askcodex) CLI for askcodex.
 
 ## Upgrading from 0.x
 

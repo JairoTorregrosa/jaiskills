@@ -1,7 +1,7 @@
 {
   "name": "jaiskills",
-  "version": "3.0.0",
-  "description": "Jairo Torregrosa's personal skill catalog for Codex: code-driven videos, a cross-provider second opinion (GPT as advisor, adversarial reviewer or judge), Claude Agent SDK and Managed Agents wizards, model- and harness-specific prompts, and OpenAI from the terminal (askcodex).",
+  "version": "4.0.0",
+  "description": "Jairo Torregrosa's personal skill catalog for Codex: code-driven videos, Claude Agent SDK and Managed Agents wizards, and OpenAI from the terminal (askcodex).",
   "author": {
     "name": "Jairo Torregrosa",
     "url": "https://github.com/JairoTorregrosa"

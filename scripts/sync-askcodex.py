@@ -11,18 +11,14 @@ The canonical skill is `skill/` in https://github.com/JairoTorregrosa/askcodex.
 This replaces everything in skills/models/askcodex/ except `agents/` (local
 Codex picker metadata) with the committed `skill/` at the checkout's HEAD
 (`git archive`, so ignored or untracked files never ship; a dirty `skill/` is
-refused), then re-applies the mirror's only delta:
+refused), then re-applies the mirror's only delta: a "Canonical copy" note
+above the first `##` section.
 
-1. the description's not-for clause points to second-opinion;
-2. a "Canonical copy" note above the first `##` section.
-
-It exits non-zero, before touching anything, when the upstream wording the
-delta replaces has moved, so the delta is never silently lost. Prints a JSON
-summary on success.
+It exits non-zero, before touching anything, when upstream SKILL.md has no
+frontmatter or no `##` section for the note. Prints a JSON summary on success.
 """
 
 import json
-import re
 import shutil
 import subprocess
 import sys
@@ -34,17 +30,9 @@ ROOT = Path(__file__).resolve().parent.parent
 MIRROR = ROOT / "skills" / "models" / "askcodex"
 KEEP = {"agents"}
 
-# The exact upstream sentence, matched word for word across any line wrap: a
-# reworded or extended clause must stop the sync, not vanish into the delta.
-UPSTREAM_SENTENCE = (
-    "Not for reviewing a repository, plan or diff in place: askcodex sends only the text you "
-    "give it and cannot read files."
-)
-UPSTREAM_NOT_FOR = re.compile(r"\s+".join(map(re.escape, UPSTREAM_SENTENCE.split())))
-LOCAL_NOT_FOR = "Not for critiquing repo work, plans or diffs: use second-opinion, which reads the repo."
 NOTE = (
     "Canonical copy: `skill/` in https://github.com/JairoTorregrosa/askcodex (this is a mirror; change\n"
-    "it there, then re-sync). Local delta: the description's not-for clause points to second-opinion.\n"
+    "it there, then re-sync). Local delta: this note.\n"
 )
 
 
@@ -59,9 +47,6 @@ def localize(skill_md: str) -> str:
         die("upstream SKILL.md has no frontmatter")
     end = skill_md.index("\n---\n", 4)
     front, body = skill_md[:end], skill_md[end:]
-    front, hits = UPSTREAM_NOT_FOR.subn(LOCAL_NOT_FOR, front)
-    if hits != 1:
-        die(f"expected one upstream not-for clause in the description, found {hits}")
     section = body.find("\n## ")
     if section < 0:
         die("upstream SKILL.md has no ## section to put the canonical note above")

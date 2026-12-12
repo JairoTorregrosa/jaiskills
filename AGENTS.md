@@ -10,13 +10,12 @@ agents: imperative, concrete, numbers over adjectives, no marketing, no tutorial
 ```
 skills/<bucket>/<skill>/     one skill per directory; everything it needs lives inside it
   creative/                  things people look at: videos
-  orchestration/             getting agents to finish: cross-provider advisors, reviewers and judges
   models/                    building on models: SDK agents, prompts, OpenAI from the terminal
 agents/                      plugin subagents, when a skill needs one; the plugin format requires them at the root
 hooks/hooks.json             hook wiring only, when a skill needs hooks; hook scripts live in the owning skill
 scripts/check.py             catalog lint: every invariant below that a machine can check
 scripts/link-skills.sh       symlink skills into ~/.claude/skills and ~/.agents/skills (instead of the plugin)
-scripts/sync-askcodex.py     re-sync the askcodex mirror from an askcodex checkout and re-apply its one local delta
+scripts/sync-askcodex.py     re-sync the askcodex mirror from an askcodex checkout and re-add its canonical-copy note
 .claude-plugin/              plugin.json (the shipped skill list) and marketplace.json (the repo is its own marketplace)
 .codex-plugin/plugin.json    the same plugin for Codex (`skills: ./skills/` reaches every bucket)
 .agents/plugins/             marketplace.json for Codex (`codex plugin marketplace add JairoTorregrosa/jaiskills`)
@@ -33,7 +32,7 @@ Status buckets, created only when a skill needs one:
 `scripts/check.py` enforces all of them except private hostnames (a review item); CI runs it on
 every push and pull request.
 
-1. Every skill in a use bucket (`creative`, `orchestration`, `models`) is listed in
+1. Every skill in a use bucket (`creative`, `models`) is listed in
    `.claude-plugin/plugin.json` `skills` and has a README catalog entry that links its `SKILL.md`.
    Status-bucket skills appear in neither.
 2. Frontmatter `name` equals the directory name; `description` is at most 1024 characters; no
@@ -67,19 +66,18 @@ exists, and strict validation rejects a plugin-root `CLAUDE.md`.
 - **`agents/openai.yaml`:**
   ```yaml
   interface:
-    display_name: "Second opinion"
-    short_description: "Cross-provider critique of a plan, diff or verdict"
+    display_name: "Motion design"
+    short_description: "Code-driven videos people are proud to share"
   policy:                           # user-invoked skills only
     allow_implicit_invocation: false
   ```
-- **Calling another skill.** Write "Call the Skill tool with `second-opinion`": bare name, one skill
+- **Calling another skill.** Write "Call the Skill tool with `askcodex`": bare name, one skill
   per call. Never link across skill folders. A user-invoked skill cannot be called by another
   skill; tell the human to run it. Plugin subagents stay namespaced (`jaiskills:<agent>`)
   and need a fallback, because skills.sh installs have no plugin agents.
-- **Codex** runs headless through `codex exec` via `skills/orchestration/second-opinion/`
-  (`scripts/ask_codex.sh`), never through an MCP server (codex-cli removed `mcp-server` in 0.154).
-  In second-opinion, Codex only advises, reviews or judges, always
-  read-only: it never implements. Its model defaults to `gpt-6-astra` (see the script).
+- **OpenAI models** are reached through the askcodex CLI (`skills/models/askcodex/`), never through
+  the Codex MCP server (codex-cli removed `mcp-server` in 0.154). GPT answers, drafts and generates
+  assets; it never implements changes in a repo.
 - **Voice.** Write SKILL.md and every reference the way you brief a subagent that has no context:
   second person; an opening line with the goal; `## Context you must respect` (what the tool is and
   is not); `## Facts already verified (<date>)` with a source on each; `## Do this` as numbered
@@ -91,8 +89,7 @@ exists, and strict validation rejects a plugin-root `CLAUDE.md`.
   path.
 - **Scripts.** Python with a PEP 723 header, run by `uv run --script`. Bash with
   `#!/usr/bin/env bash`, bash 3.2 compatible, shellcheck-clean.
-- **Credit** adapted work in one line in the skill and in its README entry (second-opinion's
-  fix-and-recheck loop comes from tstack's `sol-loop`).
+- **Credit** adapted work in one line in the skill and in its README entry.
 
 ## Adding, changing or removing a skill
 
@@ -115,10 +112,9 @@ vX.Y.Z`); the README links to tags.
 `skills/models/askcodex` mirrors `skill/` of the askcodex repo; never edit it by hand. Check out the
 released askcodex tag (or main, when only `skill/` changed after the tag), run
 `uv run scripts/sync-askcodex.py PATH/TO/askcodex`, and review the diff: the only difference from
-upstream must be the not-for clause and the "Canonical copy" note. The script refuses uncommitted
+upstream must be the "Canonical copy" note. The script refuses uncommitted
 or untracked files under `skill/` and prints the synced `commit` and `describe`; when `released`
-is false, name the upstream PRs past the tag in the CHANGELOG. When it exits 1 because upstream
-wording moved, update its patterns in the same commit.
+is false, name the upstream PRs past the tag in the CHANGELOG.
 
 ## Code Review Rules
 
